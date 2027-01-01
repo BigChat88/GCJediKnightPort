@@ -27,6 +27,7 @@
 #include "gcCard.h"
 #include "gcDvd.h"
 #include "gcSystem.h"
+void std3D_GcReloadSettings(void);
 #endif
 
 static jkGuiElement jkGuiSetup_buttons[9] = {
@@ -132,6 +133,7 @@ static void jkGuiSetup_GcEnd(void)
         else {
             gcDvd_OverlayDeserialize(jkGuiSetup_pGcSnapshot, jkGuiSetup_gcSnapshotLen);
             jkPlayer_ReadConf(jkPlayer_playerShortName);
+            std3D_GcReloadSettings();
             if (gcSystem_IsProgressive() != jkGuiSetup_bGcWasProgressive)
                 gcSystem_SetProgressive(jkGuiSetup_bGcWasProgressive);
             jkGuiSound_musicVolume = jkGuiSetup_gcMusicVolume;

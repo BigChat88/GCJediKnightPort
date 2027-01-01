@@ -274,7 +274,10 @@ void stdControl_ReadControls()
     if (jkGame_isDDraw) {
         static float accX = 0.0f, accY = 0.0f;
         accX += stdControl_GcLookCurve(cx) * GC_CSTICK_MAX_YAW;
-        accY -= stdControl_GcLookCurve(cy) * GC_CSTICK_MAX_PITCH;
+        // Setup > Controls > Invert vertical aim. Only here: the menus read the
+        // C-stick from AXIS_JOY1_R, which stays as it is.
+        float pitch = stdControl_GcLookCurve(cy) * GC_CSTICK_MAX_PITCH;
+        accY += (sithWeapon_controlOptions & SITHCONTROL_GC_INVERT_LOOK) ? pitch : -pitch;
         int dx = (int)accX, dy = (int)accY;   // truncates toward zero
         accX -= dx;
         accY -= dy;

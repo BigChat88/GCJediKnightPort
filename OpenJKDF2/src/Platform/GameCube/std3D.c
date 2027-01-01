@@ -892,6 +892,14 @@ void std3D_GcSetWater(int b)
     }
 }
 
+// Added: the settings file was put back as it was ("No" on leaving Setup): read
+// these options from it again. They are kept in memory once read, so the refused
+// changes stayed on until the console was switched off.
+void std3D_GcReloadSettings(void)
+{
+    std3D_gcbFog = std3D_gcbHand = std3D_gcbWater = -1;
+}
+
 // From sithRender, every frame: is the camera under water?
 void std3D_GcSetUnderwater(int b)
 {

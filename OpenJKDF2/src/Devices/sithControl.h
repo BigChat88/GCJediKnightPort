@@ -67,6 +67,11 @@ void sithControl_ReadControls();
 void sithControl_FinishRead();
 void sithControl_RegisterKeyboardBindings();
 void sithControl_DefaultInit();
+#ifdef TARGET_GAMECUBE
+// Added: sithWeapon_controlOptions bit (the original game uses 0x02-0x20):
+// pushing the C-stick up looks down. Saved with the others ("flags=" in the .plr).
+#define SITHCONTROL_GC_INVERT_LOOK (0x100)
+#endif
 MATH_FUNC flex_t sithControl_GetKeyAsAxisNormalized(int axisId);
 MATH_FUNC flex_t sithControl_GetKeyAsAxis(int axisId);
 MATH_FUNC flex_t sithControl_GetAxis(int axisId);
