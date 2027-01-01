@@ -57,7 +57,7 @@ memory in the levels.
 | Button | Action |
 |---|---|
 | Main stick | Move / strafe |
-| C-stick | Aim |
+| C-stick | Aim (Setup > Controls > *Invert vertical aim* swaps up and down) |
 | R | Fire |
 | Z | Secondary fire |
 | A | Jump |

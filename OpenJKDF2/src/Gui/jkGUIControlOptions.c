@@ -16,7 +16,14 @@
 #include "World/sithWeapon.h"
 #include "World/jkPlayer.h"
 
-static jkGuiElement jkGuiControlOptions_buttons[19] = {
+#ifdef TARGET_GAMECUBE
+#include "Devices/sithControl.h"
+#define JKGUICONTROLOPTIONS_NUM_ELEMENTS 20
+#else
+#define JKGUICONTROLOPTIONS_NUM_ELEMENTS 19
+#endif
+
+static jkGuiElement jkGuiControlOptions_buttons[JKGUICONTROLOPTIONS_NUM_ELEMENTS] = {
     {ELEMENT_TEXT, 0, 0, 0, 3, {0, 410, 640, 20}, 1, 0, 0, 0, 0, 0, {0}, 0},
     {ELEMENT_TEXT, 0, 6, "GUI_SETUP", 3, {20, 20, 600, 40}, 1, 0, 0, 0, 0, 0, {0}, 0},
     {ELEMENT_TEXTBUTTON, 100, 2, "GUI_GENERAL", 3, {20, 80, 120, 40},  1, 0, "GUI_GENERAL_HINT", 0, 0, 0, {0}, 0},
@@ -35,6 +42,10 @@ static jkGuiElement jkGuiControlOptions_buttons[19] = {
     {ELEMENT_TEXTBUTTON, 4444, 2, "GUI_SAVECONFIG", 3, {320, 170, 320,  50}, 1, 0, "GUI_SAVECONFIG_HINT", 0, 0, 0, {0}, 0},
     {ELEMENT_TEXTBUTTON, 1, 2, "GUI_OK", 3, {440, 430, 200, 40}, 1, 0, 0, 0, 0, 0, {0}, 0},
     {ELEMENT_TEXTBUTTON, -1, 2, "GUI_CANCEL", 3, {0, 430, 200, 40}, 1, 0, 0, 0, 0, 0, {0}, 0},
+#ifdef TARGET_GAMECUBE
+    // 18 (not in the game's string table: UTF-16 text, as in jkGUIDisplay.c)
+    {ELEMENT_CHECKBOX, 0, 0, (const char*)u"Invert vertical aim", 0, {40, 320, 360, 20}, 1, 0, (const char*)u"Pushing the C-stick up looks down, and down looks up.", 0, 0, 0, {0}, 0},
+#endif
     {ELEMENT_END, 0, 0, 0, 0, {0}, 0, 0, 0, 0, 0, 0, {0}, 0},
 };
 
@@ -63,6 +74,9 @@ int jkGuiControlOptions_Show()
     jkGuiControlOptions_buttons[11].boxChecked = sithWeapon_controlOptions & 4;
     jkGuiControlOptions_buttons[12].boxChecked = sithWeapon_controlOptions & 0x10;
     jkGuiControlOptions_buttons[13].boxChecked = sithWeapon_controlOptions & 2;
+#ifdef TARGET_GAMECUBE
+    jkGuiControlOptions_buttons[18].boxChecked = sithWeapon_controlOptions & SITHCONTROL_GC_INVERT_LOOK;
+#endif
     jkGuiRend_MenuSetReturnKeyShortcutElement(&jkGuiControlOptions_menu, &jkGuiControlOptions_buttons[16]);
     jkGuiRend_MenuSetEscapeKeyShortcutElement(&jkGuiControlOptions_menu, &jkGuiControlOptions_buttons[17]);
     jkGuiSetup_sub_412EF0(&jkGuiControlOptions_menu, 1);
@@ -109,6 +123,13 @@ int jkGuiControlOptions_Show()
             sithWeapon_controlOptions |= 2;
         else
             sithWeapon_controlOptions &= ~2;
+
+#ifdef TARGET_GAMECUBE
+        if ( jkGuiControlOptions_buttons[18].boxChecked )
+            sithWeapon_controlOptions |= SITHCONTROL_GC_INVERT_LOOK;
+        else
+            sithWeapon_controlOptions &= ~SITHCONTROL_GC_INVERT_LOOK;
+#endif
 
         jkPlayer_WriteConf(jkPlayer_playerShortName);
     }

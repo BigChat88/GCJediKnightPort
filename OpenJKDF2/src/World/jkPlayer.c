@@ -745,11 +745,19 @@ int jkPlayer_ReadConf(char16_t *name)
         jkPlayer_ReadOptionsConf();
         sithWeapon_ReadConf();
         //jk_printf("%s\n", stdConffile_g_aLine);
-        sithControl_ReadConf();
+        int bHaveControls = sithControl_ReadConf();
 
         // HACK
 #ifdef TARGET_RETRO_HOMEBREW
-        sithControl_DefaultInit();
+        {
+            // Added: the bindings are fixed, so the saved ones are replaced by the
+            // defaults -- but that also reset the options of Setup > Controls (free
+            // look, view centering, always run), lost every time the profile was read.
+            int savedOptions = sithWeapon_controlOptions;
+            sithControl_DefaultInit();
+            if (bHaveControls)
+                sithWeapon_controlOptions = savedOptions;
+        }
 #endif
         if ( stdConffile_ReadArgs() )
         {
